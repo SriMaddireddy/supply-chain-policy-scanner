@@ -1,0 +1,10 @@
+[trust]
+allowed_registries = ["pypi.org", "registry.npmjs.org"]
+denied_licenses = ["AGPL-3.0", "SSPL-1.0"]
+allowed_builders = ["github-actions", "trusted-local-builder"]
+
+[requirements]
+exact_versions = true
+integrity = true
+license = true
+signed_provenance = true

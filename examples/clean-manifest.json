@@ -1,0 +1,18 @@
+{
+  "components": [
+    {
+      "name": "requests",
+      "version": "2.32.3",
+      "source": "https://pypi.org/project/requests/2.32.3",
+      "license": "Apache-2.0",
+      "integrity": {
+        "algorithm": "sha256",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "provenance": {
+        "signed": true,
+        "builder": "github-actions"
+      }
+    }
+  ]
+}

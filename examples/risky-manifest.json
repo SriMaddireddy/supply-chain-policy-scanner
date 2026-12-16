@@ -1,0 +1,14 @@
+{
+  "components": [
+    {
+      "name": "example-package",
+      "version": ">=1.0",
+      "source": "https://packages.example.invalid/example-package",
+      "license": "AGPL-3.0",
+      "provenance": {
+        "signed": false,
+        "builder": "unknown-builder"
+      }
+    }
+  ]
+}

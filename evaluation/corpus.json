@@ -1,0 +1,55 @@
+{
+  "description": "Curated synthetic cases for deterministic rule coverage, not real-world prevalence.",
+  "cases": [
+    {
+      "id": "clean",
+      "expected_codes": [],
+      "manifest": {"components": [{"name": "clean", "version": "1.2.3", "source": "https://pypi.org/project/clean", "license": "MIT", "integrity": {"algorithm": "sha256", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "provenance": {"signed": true, "builder": "github-actions"}}]}
+    },
+    {
+      "id": "range-version",
+      "expected_codes": ["SC001"],
+      "manifest": {"components": [{"name": "range", "version": "^1.2.0", "source": "https://pypi.org/project/range", "license": "MIT", "integrity": {"algorithm": "sha256", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "provenance": {"signed": true, "builder": "github-actions"}}]}
+    },
+    {
+      "id": "denied-license",
+      "expected_codes": ["SC002"],
+      "manifest": {"components": [{"name": "license", "version": "1.0.0", "source": "https://pypi.org/project/license", "license": "AGPL-3.0", "integrity": {"algorithm": "sha256", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "provenance": {"signed": true, "builder": "github-actions"}}]}
+    },
+    {
+      "id": "bad-integrity",
+      "expected_codes": ["SC003"],
+      "manifest": {"components": [{"name": "digest", "version": "1.0.0", "source": "https://pypi.org/project/digest", "license": "MIT", "integrity": {"algorithm": "sha256", "digest": "short"}, "provenance": {"signed": true, "builder": "github-actions"}}]}
+    },
+    {
+      "id": "untrusted-source",
+      "expected_codes": ["SC004"],
+      "manifest": {"components": [{"name": "source", "version": "1.0.0", "source": "https://mirror.invalid/source", "license": "MIT", "integrity": {"algorithm": "sha256", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "provenance": {"signed": true, "builder": "github-actions"}}]}
+    },
+    {
+      "id": "unsigned",
+      "expected_codes": ["SC005"],
+      "manifest": {"components": [{"name": "unsigned", "version": "1.0.0", "source": "https://pypi.org/project/unsigned", "license": "MIT", "integrity": {"algorithm": "sha256", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "provenance": {"signed": false, "builder": "github-actions"}}]}
+    },
+    {
+      "id": "untrusted-builder",
+      "expected_codes": ["SC006"],
+      "manifest": {"components": [{"name": "builder", "version": "1.0.0", "source": "https://pypi.org/project/builder", "license": "MIT", "integrity": {"algorithm": "sha256", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "provenance": {"signed": true, "builder": "unknown"}}]}
+    },
+    {
+      "id": "compound",
+      "expected_codes": ["SC001", "SC002", "SC003", "SC004", "SC005", "SC006"],
+      "manifest": {"components": [{"name": "compound", "version": "latest", "source": "", "license": "SSPL-1.0", "provenance": {"signed": false, "builder": "unknown"}}]}
+    },
+    {
+      "id": "duplicate",
+      "expected_codes": ["SC007"],
+      "manifest": {"components": [{"name": "same", "version": "1.0.0", "source": "https://pypi.org/project/same", "license": "MIT", "integrity": {"algorithm": "sha256", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "provenance": {"signed": true, "builder": "github-actions"}}, {"name": "same", "version": "1.0.0", "source": "https://pypi.org/project/same", "license": "MIT", "integrity": {"algorithm": "sha256", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "provenance": {"signed": true, "builder": "github-actions"}}]}
+    },
+    {
+      "id": "schema-error",
+      "expected_codes": ["SCHEMA001"],
+      "manifest": {"components": "not-an-array"}
+    }
+  ]
+}

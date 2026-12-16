@@ -1,0 +1,32 @@
+name: Verify scanner
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e . pytest
+      - run: python -m pytest -q
+      - run: python -m chainpolicy.evaluation --policy examples/policy.toml --corpus evaluation/corpus.json
+      - name: Verify clean and risky examples
+        run: |
+          chain-policy examples/clean-manifest.json --policy examples/policy.toml
+          if chain-policy examples/risky-manifest.json --policy examples/policy.toml; then
+            echo "risky manifest unexpectedly passed"
+            exit 1
+          fi
