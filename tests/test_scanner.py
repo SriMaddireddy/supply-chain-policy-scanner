@@ -45,6 +45,18 @@ def test_reports_duplicate_identity() -> None:
     assert _codes(document) == ["SC007"]
 
 
+def test_reports_missing_license() -> None:
+    document = json.loads(Path("examples/clean-manifest.json").read_text())
+    del document["components"][0]["license"]
+    assert _codes(document) == ["SC002"]
+
+
+def test_rejects_non_sha256_integrity_algorithm() -> None:
+    document = json.loads(Path("examples/clean-manifest.json").read_text())
+    document["components"][0]["integrity"]["algorithm"] = "sha1"
+    assert _codes(document) == ["SC003"]
+
+
 def test_findings_are_deterministically_sorted() -> None:
     document = json.loads(Path("examples/risky-manifest.json").read_text())
     findings = scan_document(document, POLICY)

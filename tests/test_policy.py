@@ -33,3 +33,13 @@ def test_rejects_non_boolean_requirement(tmp_path: Path) -> None:
     )
     with pytest.raises(PolicyError, match="must be a boolean"):
         Policy.from_file(path)
+
+
+def test_rejects_non_string_allowlist_entry(tmp_path: Path) -> None:
+    path = tmp_path / "bad.toml"
+    path.write_text(
+        '[trust]\nallowed_registries=["pypi.org", 7]\nallowed_builders=["ci"]\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(PolicyError, match="array of non-empty strings"):
+        Policy.from_file(path)
