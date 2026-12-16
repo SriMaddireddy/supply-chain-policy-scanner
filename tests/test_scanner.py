@@ -61,3 +61,24 @@ def test_findings_are_deterministically_sorted() -> None:
     document = json.loads(Path("examples/risky-manifest.json").read_text())
     findings = scan_document(document, POLICY)
     assert findings == sorted(findings)
+
+
+
+def test_rejects_insecure_or_malformed_registry_urls() -> None:
+    clean = json.loads(Path('examples/clean-manifest.json').read_text())
+    host = clean['components'][0]['source'].split('/')[2]
+    for source in [f'http://{host}/pkg', f'ftp://{host}/pkg',
+                   f'https://user:secret@{host}/pkg', f'https://{host}:8080/pkg',
+                   'https://[broken', f'https://{host}:bad/pkg',
+                   f'https://{host}:99999/pkg', f'//{host}/pkg']:
+        document = json.loads(json.dumps(clean))
+        document['components'][0]['source'] = source
+        assert _codes(document) == ['SC004'], source
+
+
+def test_accepts_explicit_https_default_port() -> None:
+    document = json.loads(Path('examples/clean-manifest.json').read_text())
+    source = document['components'][0]['source']
+    host = source.split('/')[2]
+    document['components'][0]['source'] = f'https://{host}:443/pkg'
+    assert _codes(document) == []

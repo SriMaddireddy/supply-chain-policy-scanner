@@ -38,8 +38,16 @@ def _is_exact_version(version: object) -> bool:
 def _source_host(source: object) -> str:
     if not isinstance(source, str) or not source.strip():
         return ""
-    parsed = urlparse(source)
-    return (parsed.hostname or "").lower()
+    try:
+        parsed = urlparse(source)
+        # A trusted hostname alone does not establish a secure registry URL.
+        if (parsed.scheme != "https" or parsed.username is not None
+                or parsed.password is not None or parsed.port not in (None, 443)):
+            return ""
+        return (parsed.hostname or "").lower()
+    except ValueError:
+        # Invalid IPv6 brackets and nonnumeric/out-of-range ports are input findings.
+        return ""
 
 
 def scan_document(document: object, policy: Policy) -> list[Finding]:
@@ -156,3 +164,4 @@ def scan_document(document: object, policy: Policy) -> list[Finding]:
         identities.add(identity)
 
     return sorted(findings)
+

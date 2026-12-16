@@ -19,3 +19,14 @@
 4. Evaluate with a separately sourced, versioned real-world SBOM sample before making external detection claims.
 
 The current project is a demonstrable offline policy lab, not a production vulnerability or malware scanner.
+
+
+## 2026-12-16 registry URL hardening
+
+AI-assisted fix: registry sources require HTTPS, no embedded credentials, and the
+default HTTPS port (implicit or explicit 443). Malformed IPv6/port inputs produce
+SC004 rather than escaping as parser exceptions. Twelve scanner regression functions
+passed directly in cloud Python; pytest is unavailable in this execution environment,
+so the complete pytest suite must be verified in hosted CI. Synthetic evaluation was
+rerun unchanged. Existing work was read through the GitHub connector because shell
+clone encountered a certificate-chain error; certificate verification stayed enabled.
