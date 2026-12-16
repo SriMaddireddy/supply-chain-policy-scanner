@@ -1,0 +1,66 @@
+# Supply Chain Policy Scanner
+
+An offline Python CLI that evaluates software component manifests against a TOML trust policy. It produces deterministic, machine-readable findings without uploading dependency metadata or requiring a vulnerability-service account.
+
+## What it detects
+
+| Code | Policy violation |
+| --- | --- |
+| `SC001` | Floating or ranged dependency version |
+| `SC002` | Missing or explicitly denied license |
+| `SC003` | Missing or malformed SHA-256 integrity metadata |
+| `SC004` | Component fetched from an untrusted registry |
+| `SC005` | Missing signed provenance assertion |
+| `SC006` | Untrusted build identity |
+| `SC007` | Duplicate component identity |
+| `SCHEMA*` | Malformed manifest structure |
+
+This is a policy engine, not a vulnerability scanner. It intentionally makes no CVE or malware claims without an external, time-versioned advisory dataset.
+
+## Quick start
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+
+chain-policy examples/clean-manifest.json --policy examples/policy.toml
+chain-policy examples/risky-manifest.json --policy examples/policy.toml --format json
+```
+
+The command exits `0` when no finding meets the configured threshold, `1` when policy fails, and `2` for unreadable or invalid input. Use `--threshold high` to report medium findings without failing a build.
+
+## Manifest contract
+
+```json
+{
+  "components": [
+    {
+      "name": "requests",
+      "version": "2.32.3",
+      "source": "https://pypi.org/project/requests/2.32.3",
+      "license": "Apache-2.0",
+      "integrity": {"algorithm": "sha256", "digest": "<64 hex characters>"},
+      "provenance": {"signed": true, "builder": "github-actions"}
+    }
+  ]
+}
+```
+
+The scanner validates policy assertions supplied by the manifest. It does not cryptographically download packages or independently verify signatures in this initial milestone.
+
+## Verification
+
+```bash
+python -m pip install -e . pytest
+python -m pytest -q
+python -m chainpolicy.evaluation \
+  --policy examples/policy.toml \
+  --corpus evaluation/corpus.json
+```
+
+The evaluation compares all detected case/rule pairs with labeled expectations and a deliberately narrow version-pin baseline. The included corpus is synthetic and designed for rule coverage, so its metrics must not be interpreted as real-world detection rates. See [results](docs/RESULTS.md), [architecture](docs/ARCHITECTURE.md), and [current status](docs/STATUS.md).
+
+## Responsible development
+
+The initial implementation and validation were AI-assisted with OpenAI ChatGPT/Codex. All published measurements are reproducible from repository inputs and the CI workflow.
