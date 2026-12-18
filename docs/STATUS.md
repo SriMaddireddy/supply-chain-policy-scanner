@@ -30,3 +30,17 @@ passed directly in cloud Python; pytest is unavailable in this execution environ
 so the complete pytest suite must be verified in hosted CI. Synthetic evaluation was
 rerun unchanged. Existing work was read through the GitHub connector because shell
 clone encountered a certificate-chain error; certificate verification stayed enabled.
+
+
+## 2026-12-18 local artifact verification
+
+AI-assisted milestone adds an explicit local-file SHA-256 verifier with streaming,
+a byte budget, regular-file and final-symlink checks, metadata-change detection,
+JSON results and 0/1/2 exit contract. Six unittest checks passed in cloud Python,
+covering matching/tampered data, chunking, exact/over-budget files, invalid input,
+missing files, symlinks, FIFOs and CLI integration. Synthetic evaluation rerun:
+14 TP, zero FP/FN on ten constructed cases; no external detection claim.
+Full pytest suite remains a hosted-CI check. README records platform and integrity
+limits. Artifact verification does not authenticate provenance. Remaining bounded
+work includes format compatibility and a separately sourced evaluation sample;
+cryptographic provenance should remain optional until its trust model is defined.

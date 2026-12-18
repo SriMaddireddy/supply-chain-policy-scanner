@@ -64,3 +64,20 @@ The evaluation compares all detected case/rule pairs with labeled expectations a
 ## Responsible development
 
 The initial implementation and validation were AI-assisted with OpenAI ChatGPT/Codex. All published measurements are reproducible from repository inputs and the CI workflow.
+
+
+## Verify local artifact bytes
+
+```sh
+PYTHONPATH=src python -m chainpolicy.artifact ./artifact.whl --sha256 EXPECTED_64_HEX_DIGEST
+```
+
+Exit codes: 0 match, 1 mismatch, 2 invalid input/read failure. Default byte budget:
+64 MiB, adjustable with `--max-bytes`. This command hashes one explicitly selected
+regular local file without fetching URLs or interpreting paths from a manifest.
+Requires OS support for O_NOFOLLOW (Linux/macOS). Symlinks and special files are
+rejected. A digest match proves consistency with the supplied digest, not publisher
+identity, provenance authenticity, or absence of malicious code. Supply a trusted
+digest independently. Intermediate directory symlinks are not forbidden; choose
+paths in a trusted local directory. Metadata checks detect ordinary concurrent
+changes, not all adversarial mutation. Verify immutable artifact snapshots.
