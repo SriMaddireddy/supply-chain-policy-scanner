@@ -44,3 +44,14 @@ Full pytest suite remains a hosted-CI check. README records platform and integri
 limits. Artifact verification does not authenticate provenance. Remaining bounded
 work includes format compatibility and a separately sourced evaluation sample;
 cryptographic provenance should remain optional until its trust model is defined.
+
+
+## 2026-12-21 strict manifest input
+
+AI-assisted CLI hardening rejects duplicate keys, non-finite JSON constants,
+invalid UTF-8, oversized manifests and excessive nesting as exit-code-2 input
+errors. Reads stop at 4 MiB plus one byte. Three input tests (including six failure
+subcases), six artifact tests and the synthetic evaluation passed in cloud Python.
+Exact byte-limit Unicode input and the existing clean CLI behavior are covered.
+Full pytest remains verified through hosted CI. Limits apply to manifest CLI input;
+Policy and direct scan_document API behavior are unchanged.

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sys
 
+from .input import load_manifest
 from .policy import Policy, PolicyError
 from .scanner import Finding, scan_document
 
@@ -43,8 +44,8 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         policy = Policy.from_file(args.policy)
-        document = json.loads(args.manifest.read_text(encoding="utf-8"))
-    except (PolicyError, OSError, json.JSONDecodeError) as error:
+        document = load_manifest(args.manifest)
+    except (PolicyError, OSError, ValueError, UnicodeError, RecursionError) as error:
         print(f"INPUT ERROR: {error}", file=sys.stderr)
         return 2
 
@@ -62,3 +63,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

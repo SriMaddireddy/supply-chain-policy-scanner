@@ -81,3 +81,9 @@ identity, provenance authenticity, or absence of malicious code. Supply a truste
 digest independently. Intermediate directory symlinks are not forbidden; choose
 paths in a trusted local directory. Metadata checks detect ordinary concurrent
 changes, not all adversarial mutation. Verify immutable artifact snapshots.
+
+
+Manifest CLI input is limited to 4 MiB of UTF-8 JSON and 64 nesting levels.
+Duplicate object keys and non-finite constants are rejected with input-error exit
+code 2. This prevents different parsers silently interpreting ambiguous manifests
+differently. The byte cap bounds file reads; it is not a general OS resource sandbox.
