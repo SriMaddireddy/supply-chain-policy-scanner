@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sys
 
+from .cyclonedx import adapt
 from .input import load_manifest
 from .policy import Policy, PolicyError
 from .scanner import Finding, scan_document
@@ -20,6 +21,7 @@ def _parser() -> argparse.ArgumentParser:
         prog="chain-policy", description="Scan a software component manifest"
     )
     parser.add_argument("manifest", type=Path)
+    parser.add_argument("--input-format", choices=("native", "cyclonedx"), default="native")
     parser.add_argument("--policy", type=Path, required=True)
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument(
@@ -45,6 +47,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         policy = Policy.from_file(args.policy)
         document = load_manifest(args.manifest)
+        if args.input_format == "cyclonedx":
+            document = adapt(document)
     except (PolicyError, OSError, ValueError, UnicodeError, RecursionError) as error:
         print(f"INPUT ERROR: {error}", file=sys.stderr)
         return 2
@@ -63,4 +67,5 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 

@@ -55,3 +55,14 @@ subcases), six artifact tests and the synthetic evaluation passed in cloud Pytho
 Exact byte-limit Unicode input and the existing clean CLI behavior are covered.
 Full pytest remains verified through hosted CI. Limits apply to manifest CLI input;
 Policy and direct scan_document API behavior are unchanged.
+
+
+## 2026-12-23 CycloneDX compatibility milestone
+
+AI-assisted adapter supports explicit CycloneDX 1.6 input selection and nested
+component inventory. Four adapter tests passed, covering field mapping, no fabricated
+provenance, ambiguous metadata and malformed structures. Input/artifact regressions
+and synthetic evaluation were rerun. Full pytest is checked in hosted CI.
+README records the supported subset and exclusions. Existing native format remains
+the default. External real-world SBOM evaluation and final bounded audit remain;
+no new production detection or provenance-authentication claim is made.
