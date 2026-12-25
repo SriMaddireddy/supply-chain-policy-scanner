@@ -4,11 +4,19 @@
 def adapt(document):
     if not isinstance(document, dict) or document.get('bomFormat') != 'CycloneDX' or document.get('specVersion') != '1.6':
         raise ValueError('expected CycloneDX JSON specVersion 1.6')
-    components = document.get('components')
+    components = document.get('components', [])
     if not isinstance(components, list):
         raise ValueError('CycloneDX components must be an array')
+    metadata = document.get('metadata', {})
+    if not isinstance(metadata, dict):
+        raise ValueError('CycloneDX metadata must be an object')
+    inventory = list(components)
+    if 'component' in metadata:
+        if not isinstance(metadata['component'], dict):
+            raise ValueError('metadata.component must be an object')
+        inventory.insert(0, metadata['component'])
     result = []
-    pending = list(reversed(components))
+    pending = list(reversed(inventory))
     while pending:
         component = pending.pop()
         if not isinstance(component, dict):
@@ -37,3 +45,4 @@ def adapt(document):
         # Neither SBOM authorship nor arbitrary properties authenticate provenance.
         result.append(item)
     return {'components': result}
+

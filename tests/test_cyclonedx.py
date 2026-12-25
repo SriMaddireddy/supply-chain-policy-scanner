@@ -33,3 +33,41 @@ class AdapterTests(unittest.TestCase):
                     self.document([{'hashes': {}}]), self.document([{'components': None}])]:
             with self.assertRaises(ValueError):
                 adapt(doc)
+
+
+    def test_primary_component_and_children_are_scanned(self):
+        document = self.document([{'name': 'dependency', 'version': '1.0'}])
+        document['metadata'] = {'component': {'name': 'application', 'version': '*',
+                                              'components': [{'name': 'embedded'}]}}
+        result = adapt(document)
+        self.assertEqual([c['name'] for c in result['components']],
+                         ['application', 'embedded', 'dependency'])
+        findings = scan_document(result, Policy.from_file('examples/policy.toml'))
+        self.assertTrue(any(f.code == 'SC001' and f.component == 'application' for f in findings))
+
+    def test_metadata_only_and_invalid_metadata(self):
+        document = {'bomFormat': 'CycloneDX', 'specVersion': '1.6',
+                    'metadata': {'component': {'name': 'app'}}}
+        self.assertEqual(len(adapt(document)['components']), 1)
+        for metadata in [None, [], {'component': None}, {'component': []}]:
+            document['metadata'] = metadata
+            with self.assertRaises(ValueError):
+                adapt(document)
+
+    def test_primary_component_cli_failure_is_not_silently_passed(self):
+        import contextlib
+        import io
+        import json
+        from pathlib import Path
+        import tempfile
+        from chainpolicy.cli import main
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'bom.json'
+            path.write_text(json.dumps({'bomFormat': 'CycloneDX', 'specVersion': '1.6',
+                                       'metadata': {'component': {'name': 'app', 'version': '*'}}}))
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = main([str(path), '--policy', 'examples/policy.toml',
+                             '--input-format', 'cyclonedx', '--format', 'json'])
+            self.assertEqual(code, 1)
+            self.assertTrue(any(f['code'] == 'SC001' for f in json.loads(output.getvalue())))

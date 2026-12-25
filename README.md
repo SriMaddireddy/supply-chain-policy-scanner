@@ -92,11 +92,12 @@ differently. The byte cap bounds file reads; it is not a general OS resource san
 ## CycloneDX input
 
 Use `--input-format cyclonedx` for a conservative CycloneDX JSON 1.6 adapter.
-It flattens top-level/nested component inventory and maps name/version, a single
+It flattens metadata.component and top-level/nested component inventory and maps name/version, a single
 SPDX license ID, one SHA-256 hash, and one distribution external reference.
 Ambiguous/missing values remain absent and trigger policy findings. License
-expressions, multiple licenses, purl registry inference, metadata.component,
+expressions, multiple licenses, purl registry inference,
 services, compositions and dependency graphs are outside this adapter's scope.
 It is not a full CycloneDX schema validator. SBOM properties/signatures are not
 converted to trusted provenance; SC005/SC006 remain until independently established.
 Reference: https://cyclonedx.org/docs/1.6/json/
+

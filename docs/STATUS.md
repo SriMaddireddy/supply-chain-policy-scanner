@@ -66,3 +66,13 @@ and synthetic evaluation were rerun. Full pytest is checked in hosted CI.
 README records the supported subset and exclusions. Existing native format remains
 the default. External real-world SBOM evaluation and final bounded audit remain;
 no new production detection or provenance-authentication claim is made.
+
+
+## 2026-12-25 primary SBOM component coverage
+
+AI-assisted compatibility fix includes metadata.component and its nested inventory,
+including SBOMs with no top-level components array. Malformed metadata is rejected.
+Seven adapter tests passed, including a metadata-only CLI failure regression;
+three input and six artifact tests also passed in cloud Python. This prevents a
+primary application's policy violations from being omitted. Metadata does not
+establish authenticated provenance. External SBOM evaluation and final audit remain.
